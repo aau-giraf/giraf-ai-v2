@@ -10,6 +10,7 @@ namespace Giraf_AI.Services.Queue;
 
 public class ImgQueueService : IQueueService<ImageJob>
 {
+    // Define a constant for the maximum capacity of the queue and create a bounded channel for image jobs
     private const int Capacity = 1000;
     private readonly Channel<ImageJob> _queue = Channel.CreateBounded<ImageJob>(
         new BoundedChannelOptions(Capacity)

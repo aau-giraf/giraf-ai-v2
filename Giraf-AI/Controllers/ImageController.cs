@@ -13,7 +13,7 @@ namespace Giraf_AI.Controllers;
 /// API controller responsible for handling image generation requests.
 /// </summary>
 [ApiController]
-[Route("api/image-generation")]
+[Route("api/image-generation")] // Exose the image generation endpoint
 public class ImageGenerationController(
     IQueueService<ImageJob> imgQueueService,
     AppDbContext dbContext) : ControllerBase
