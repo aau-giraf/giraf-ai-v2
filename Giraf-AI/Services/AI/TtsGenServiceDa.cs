@@ -33,7 +33,7 @@ public class TtsGenServiceDa
         // Send request to the model container endpoint
         using var response = await _TtsGenerationClient.PostAsJsonAsync("v1/audio/speech", TtsGenerateRequestDa);
         response.EnsureSuccessStatusCode();
-
+        
         return await response.Content.ReadAsByteArrayAsync();
     }
 }

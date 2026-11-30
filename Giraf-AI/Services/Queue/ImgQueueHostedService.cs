@@ -98,6 +98,9 @@ public sealed class ImgQueueHostedService(
         }
     }
 
+    // <summary>
+    // Delivers the image result to GIRAF CORE and retries until a 202 Accepted response is received, indicating that the result has been accepted for processing.
+    // </summary>
     private async Task DeliverResultUntilAcceptedAsync(
         HttpClient client,
         ImageResult result,
@@ -106,6 +109,7 @@ public sealed class ImgQueueHostedService(
     {
         while (true)
         {
+            // Attempt to deliver the result to GIRAF CORE and handle any exceptions that may occur during the delivery process.
             try
             {
                 using HttpResponseMessage response = await client.PostAsJsonAsync(
@@ -115,18 +119,20 @@ public sealed class ImgQueueHostedService(
                 {
                     return;
                 }
-
+                // Log a warning and retry if the response is not 202 Accepted.
                 logger.LogWarning(
                     "Image callback for job {JobId} returned status {StatusCode}; retrying.",
                     jobId,
                     (int)response.StatusCode);
             }
+            // Handle timeout exceptions that occur when the delivery process takes too long and retry the delivery.
             catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
             {
                 logger.LogWarning(
                     "Image callback for job {JobId} timed out; retrying.",
                     jobId);
             }
+            // Handle HTTP request exceptions that occur when the delivery process fails due to network issues or other problems and retry the delivery.
             catch (HttpRequestException e)
             {
                 logger.LogWarning(
@@ -134,24 +140,30 @@ public sealed class ImgQueueHostedService(
                     "Image callback for job {JobId} failed; retrying.",
                     jobId);
             }
-
+            // Retry the delivery after a delay.
             await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
         }
     }
 
+    /// <summary>
+    /// Restores any pending image jobs from the database to the queue.
+    /// </summary>
     private async Task RestorePendingJobsAsync(CancellationToken cancellationToken)
     {
         using IServiceScope scope = scopeFactory.CreateScope();
         AppDbContext dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
+        // Retrieve all pending image queue entries from the database, ordered by the time they were received and their image ID.
         List<ImgQueue> pendingEntries = await dbContext.ImgGenQueues
             .AsNoTracking()
             .OrderBy(entry => entry.Received)
-            .ThenBy(entry => entry.ImageId)
+            .ThenBy(entry => entry.ImageId) // Ensure FIFO behavior for entries with the same received timestamp.
             .ToListAsync(cancellationToken);
 
+        // Add each pending entry to the image queue.
         foreach (ImgQueue entry in pendingEntries)
         {
+            // Create a new image job from the pending queue entry and add it to the image queue.
             var job = new ImageJob
             {
                 ImageId = entry.ImageId,
@@ -177,7 +189,8 @@ public sealed class ImgQueueHostedService(
                     }
                 }
             };
-
+            
+            // Add the job to the image queue and log the restoration of the pending job.
             await imgQueueService.AddToQueue(job, cancellationToken);
             logger.LogInformation(
                 "Restored pending image job for queue entry {ImageId}.",

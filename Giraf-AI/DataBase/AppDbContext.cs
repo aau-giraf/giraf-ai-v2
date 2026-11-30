@@ -17,14 +17,20 @@ public class AppDbContext : DbContext
     public DbSet<ImgQueue> ImgGenQueues { get; set; } = null!;
     public DbSet<TtsQueue> TtsQueues { get; set; } = null!;
 
+    // <summary>
+    // Configures the EF Core model for the database context.
+    // </summary>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Register enum types in the correct place in the database schema 
         modelBuilder.HasPostgresEnum<IdType>("public", "id_type");
         modelBuilder.HasPostgresEnum<LangType>("public", "language");
         modelBuilder.HasPostgresEnum<OriginApp>("public", "origin_app");
 
+        // Configure the ImgQueue entity
         modelBuilder.Entity<ImgQueue>(entity =>
         {
+            // Map the ImgQueue entity to the "imggen_queue" table
             entity.ToTable("imggen_queue");
             entity.HasKey(e => e.ImageId);
             entity.Property(e => e.Prompt).HasColumnName("prompt").HasMaxLength(500).IsRequired();
@@ -38,8 +44,10 @@ public class AppDbContext : DbContext
             entity.Property(e => e.Received).HasColumnName("received").IsRequired();
         });
 
+        // Configure the TtsQueue entity
         modelBuilder.Entity<TtsQueue>(entity =>
         {
+            // Map the TtsQueue entity to the "tts_queue" table
             entity.ToTable("tts_queue");
             entity.HasKey(e => e.TtsId);
             entity.Property(e => e.Prompt).HasColumnName("prompt").HasMaxLength(500).IsRequired();
