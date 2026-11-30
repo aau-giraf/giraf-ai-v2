@@ -15,23 +15,23 @@ public class LlmServiceTest
 
         try
         {
-        var providerResponse = new LlmProviderResponse
-        {
-            LlmResponse = "llm-response"
-        };
+            var providerResponse = new LlmProviderResponse
+            {
+                LlmResponse = "llm-response"
+            };
 
-        var httpResponse = new HttpResponseMessage(HttpStatusCode.OK)
-        {
-            Content = JsonContent.Create(providerResponse)
-        };
+            var httpResponse = new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = JsonContent.Create(providerResponse)
+            };
         
-        var service = ServiceFactory.CreateLlmService(httpResponse);
+            var service = ServiceFactory.CreateLlmService(httpResponse);
         
-        // Act
-        var result = await service.GenerateLlmAsync("A cat", path);
-        
-        // Assert
-        Assert.Equal(providerResponse.LlmResponse, result);
+            // Act
+            var result = await service.GenerateLlmAsync("A cat", path);
+            
+            // Assert
+            Assert.Equal(providerResponse.LlmResponse, result); 
         }
         finally
         {
@@ -44,21 +44,21 @@ public class LlmServiceTest
     {
         var path = TempFileHelper.CreateTempFile("Master prompt");
 
-        try
+        try 
         { 
             // Arrange 
             var httpResponse = new HttpResponseMessage(HttpStatusCode.OK)
-        {
-            Content = new StringContent("null")
-        };
+            {
+                Content = new StringContent("null")
+            };
+            
+            var service = ServiceFactory.CreateLlmService(httpResponse);
         
-        var service = ServiceFactory.CreateLlmService(httpResponse);
-        
-        // Act
-        var exception = await Record.ExceptionAsync(async () => await service.GenerateLlmAsync("A cat", path));
-        
-        // Assert
-        Assert.IsType<InvalidOperationException>(exception);
+            // Act
+            var exception = await Record.ExceptionAsync(async () => await service.GenerateLlmAsync("A cat", path));
+            
+            // Assert
+            Assert.IsType<InvalidOperationException>(exception);
         }
         finally
         {
@@ -75,17 +75,17 @@ public class LlmServiceTest
         try
         { 
             var httpResponse = new HttpResponseMessage(HttpStatusCode.OK)
-        {
-            Content = new StringContent(string.Empty)
-        };
-        
-        var service = ServiceFactory.CreateLlmService(httpResponse);
-        
-        // Act
-        var exception = await Record.ExceptionAsync(async () => await service.GenerateLlmAsync("A cat", path));
-        
-        // Assert
-        Assert.IsType<JsonException>(exception);
+            {
+                Content = new StringContent(string.Empty)
+            };
+            
+            var service = ServiceFactory.CreateLlmService(httpResponse);
+            
+            // Act
+            var exception = await Record.ExceptionAsync(async () => await service.GenerateLlmAsync("A cat", path));
+            
+            // Assert
+            Assert.IsType<JsonException>(exception);
         }
         finally
         {

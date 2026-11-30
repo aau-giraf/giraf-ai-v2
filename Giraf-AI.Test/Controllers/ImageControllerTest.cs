@@ -90,19 +90,21 @@ public class ImageControllerTest
     }
 
     [Fact]
-    public async Task GetImageRequest_Cancelled_WhenCancellationToken()
+    public async Task GetImageRequest_ReturnsEmptyResult_WhenCancellationToken()
     {
         var imageRequest = CreateImageRequest();
         var queue = new ImgQueueServiceMock();
         var dbFactory = new DbContextFactory();
         var (controller, _) = ServiceFactory.CreateImageController(queue, dbFactory.Configure);
         
-        var responseTask = controller.GenerateImage(imageRequest, CancellationToken.None);
+        using var cts = new CancellationTokenSource();
+        var responseTask = controller.GenerateImage(imageRequest, cts.Token);
         var job = await queue.WaitForAddedJobAsync(CancellationToken.None);
-        
-        var cts =  new CancellationTokenSource();
+
         cts.Cancel();
-        job.ContentCheck.SetResult();
+
+        Assert.IsType<EmptyResult>(await responseTask);
+        Assert.False(job.ContentCheck.Task.IsCompleted);
     }
 
 }

@@ -91,31 +91,7 @@ public class ImageServiceTest
         }
     }
 
-    [Fact]
-    public async Task ProcessImageRequestAsync_NullTranslationResponse_()
-    {
-    }
 
-    [Fact]
-    public async Task ProcessImageRequestAsync_EmptyTranslationResponse_()
-    {
-        var llmServiceMock = new LlmServiceMock
-        {
-            TranslationResponse = string.Empty
-        };
-        
-        var service = ServiceFactory.CreateImageService(llmServiceMock, new ImageGenServiceMock());
-        
-        var exception = await Record.ExceptionAsync(() =>
-            service.ProcessImageRequestAsync(new ImageRequest
-            {
-                Prompt = "A Cat",
-                ImgID = "1234",
-                IdType = "CitizenID",
-                MapID = 123,
-                OriginApp = "fp"
-            }, () => { }));
-    }
     
     [Fact]
     public async Task ProcessImageRequestAsync_NullContentFilterResponse()
@@ -135,6 +111,32 @@ public class ImageServiceTest
             MapID = 123,
             OriginApp = "fp"
         }, () => { }));
+    }
+    
+    [Fact]
+    public async Task ProcessImageRequestAsync_NullTranslationResponse_()
+    {
+    }
+    
+    [Fact]
+    public async Task ProcessImageRequestAsync_EmptyTranslationResponse_()
+    {
+        var llmServiceMock = new LlmServiceMock
+        {
+            TranslationResponse = string.Empty
+        };
+        
+        var service = ServiceFactory.CreateImageService(llmServiceMock, new ImageGenServiceMock());
+        
+        var exception = await Record.ExceptionAsync(() =>
+            service.ProcessImageRequestAsync(new ImageRequest
+            {
+                Prompt = "A Cat",
+                ImgID = "1234",
+                IdType = "CitizenID",
+                MapID = 123,
+                OriginApp = "fp"
+            }, () => { }));
     }
     
 }
