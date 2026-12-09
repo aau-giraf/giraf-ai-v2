@@ -36,11 +36,11 @@ public class ImageRequestTest
     [InlineData(null)]
     [InlineData("")]
     [InlineData(" ")]
-    public void Prompt_Required_FailsValidation(string prompt)
+    public void Prompt_Required_FailsValidation(string? prompt)
     {
         var dto = new ImageRequest
         {
-            Prompt = prompt, 
+            Prompt = prompt!, 
             ImgID = "123", 
             MapID = 1,  
             IdType = "CitizenID",
@@ -95,12 +95,12 @@ public class ImageRequestTest
     [InlineData(null)]
     [InlineData("")]
     [InlineData(" ")]
-    public void ImgID_Required_FailsValidation(string imgID)
+    public void ImgID_Required_FailsValidation(string? imgID)
     {
         var dto = new ImageRequest
         {
             Prompt = "A Cat", 
-            ImgID = imgID, 
+            ImgID = imgID!, 
             MapID = 1,  
             IdType = "CitizenID",
             OriginApp = "fp"
@@ -154,14 +154,14 @@ public class ImageRequestTest
     [InlineData(null)]
     [InlineData("")]
     [InlineData(" ")]
-    public void IdType_Required_FailsValidation(string idType)
+    public void IdType_Required_FailsValidation(string? idType)
     {
         var dto = new ImageRequest
         {
             Prompt = "A Cat", 
             ImgID = "123", 
             MapID = 1,  
-            IdType = idType,
+            IdType = idType!,
             OriginApp = "fp"
         };
         
