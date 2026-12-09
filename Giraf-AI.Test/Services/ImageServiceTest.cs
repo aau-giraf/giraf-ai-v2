@@ -7,7 +7,7 @@ namespace Giraf_AI.Test.Services;
 public class ImageServiceTest
 {
     [Fact]
-    public async Task ProcessImageRequestAsync_ReturnsImageResponse()
+    public async Task ProcessImageRequestAsync_ValidRequest_ReturnsImageResponse()
     {
         var llmServiceMock = new LlmServiceMock();
         var imageGenServiceMock = new ImageGenServiceMock();
@@ -33,7 +33,7 @@ public class ImageServiceTest
     }
     
     [Fact]
-    public async Task ProcessImageRequestAsync_WhenContentIsInappropriate_ThrowsViolation()
+    public async Task ProcessImageRequestAsync_InappropriateContent_ThrowsContentFilterViolationException()
     {
         var llmServiceMock = new LlmServiceMock
         {
@@ -61,7 +61,7 @@ public class ImageServiceTest
     [InlineData("", false)]
     [InlineData("appropriate", false)]
     
-    public async Task ProcessImageRequestAsync_ContentFilterResponseHandling(string input, bool expectedNsfw)
+    public async Task ProcessImageRequestAsync_ContentFilterResponse_VariesByCaseAsExpected(string input, bool expectedNsfw)
     {
         var llmServiceMock = new LlmServiceMock
         {
@@ -94,7 +94,7 @@ public class ImageServiceTest
 
     
     [Fact]
-    public async Task ProcessImageRequestAsync_NullContentFilterResponse()
+    public async Task ProcessImageRequestAsync_EmptyContentFilterResponse_HandlesResponse()
     {
         var llmServiceMock = new LlmServiceMock
         {
@@ -114,12 +114,12 @@ public class ImageServiceTest
     }
     
     [Fact]
-    public async Task ProcessImageRequestAsync_NullTranslationResponse_()
+    public async Task ProcessImageRequestAsync_NullTranslationResponse_HandlesResponse()
     {
     }
     
     [Fact]
-    public async Task ProcessImageRequestAsync_EmptyTranslationResponse_()
+    public async Task ProcessImageRequestAsync_EmptyTranslationResponse_HandlesResponse()
     {
         var llmServiceMock = new LlmServiceMock
         {

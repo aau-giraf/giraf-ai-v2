@@ -9,7 +9,7 @@ namespace Giraf_AI.Test.Services;
 public class LlmServiceTest
 {
     [Fact]
-    public async Task GenerateLlmAsync_ReturnsResult()
+    public async Task GenerateLlmAsync_ValidResponse_ReturnsLlmResponse()
     {
         var path = TempFileHelper.CreateTempFile("Master prompt");
 
@@ -40,7 +40,7 @@ public class LlmServiceTest
     }
 
     [Fact]
-    public async Task GenerateLlmAsync_NullResponseBody()
+    public async Task GenerateLlmAsync_NullResponseBody_ThrowsInvalidOperationException()
     {
         var path = TempFileHelper.CreateTempFile("Master prompt");
 
@@ -67,7 +67,7 @@ public class LlmServiceTest
     }
 
     [Fact]
-    public async Task GenerateLlmAsync_EmptyResponseBody()
+    public async Task GenerateLlmAsync_EmptyResponseBody_ThrowsJsonException()
     {
         // Arrange 
         var path = TempFileHelper.CreateTempFile("Master prompt");

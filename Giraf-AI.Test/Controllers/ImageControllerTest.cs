@@ -2,6 +2,7 @@ using Giraf_AI.DTOs;
 using Giraf_AI.Services;
 using Giraf_AI.Test.Services.Queue;
 using Giraf_AI.Test.TestHelpers;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Giraf_AI.Test.Controllers;
@@ -21,7 +22,7 @@ public class ImageControllerTest
     }
 
     [Fact]
-    public async Task GetImageRequest_ProcessesValidRequest()
+    public async Task GenerateImage_ValidRequest_ReturnsAcceptedAndQueuesJob()
     {
         var imageRequest = CreateImageRequest();
         var queue = new ImgQueueServiceMock();
@@ -48,7 +49,7 @@ public class ImageControllerTest
     }
 
     [Fact]
-    public async Task GetImageRequest_Returns403Forbidden_WhenContentFilterException()
+    public async Task GenerateImage_ContentFilterViolation_ReturnsForbidden()
     {
         var imageRequest = CreateImageRequest();
         var queue = new ImgQueueServiceMock();
@@ -66,7 +67,7 @@ public class ImageControllerTest
     }
 
     [Fact]
-    public async Task GetImageRequest_RejectsDuplicateImageId()
+    public async Task GenerateImage_DuplicateImageId_ThrowsInvalidOperationException()
     {
         var imgId = Guid.NewGuid();
         var firstImageRequest = CreateImageRequest(imgId);
@@ -90,15 +91,21 @@ public class ImageControllerTest
     }
 
     [Fact]
-    public async Task GetImageRequest_ReturnsEmptyResult_WhenCancellationToken()
+    public async Task GenerateImage_RequestIsAborted_ReturnsEmptyResult()
     {
         var imageRequest = CreateImageRequest();
         var queue = new ImgQueueServiceMock();
         var dbFactory = new DbContextFactory();
         var (controller, _) = ServiceFactory.CreateImageController(queue, dbFactory.Configure);
-        
+
         using var cts = new CancellationTokenSource();
-        var responseTask = controller.GenerateImage(imageRequest, cts.Token);
+        var httpContext = new DefaultHttpContext
+        {
+            RequestAborted = cts.Token
+        };
+        controller.ControllerContext = new ControllerContext { HttpContext = httpContext };
+
+        var responseTask = controller.GenerateImage(imageRequest, httpContext.RequestAborted);
         var job = await queue.WaitForAddedJobAsync(CancellationToken.None);
 
         cts.Cancel();

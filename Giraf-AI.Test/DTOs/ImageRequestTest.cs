@@ -16,7 +16,7 @@ public class ImageRequestTest
     }
     
     [Fact]
-    public void ImageRequest_PassesValidation()
+    public void ImageRequest_ValidProperties_PassesValidation()
     {
         var dto = new ImageRequest
         {
@@ -36,7 +36,7 @@ public class ImageRequestTest
     [InlineData(null)]
     [InlineData("")]
     [InlineData(" ")]
-    public void Prompt_Required_FailsValidation(string prompt)
+    public void Prompt_NullOrEmptyOrWhitespace_FailsRequiredValidation(string prompt)
     {
         var dto = new ImageRequest
         {
@@ -56,7 +56,7 @@ public class ImageRequestTest
     [InlineData(1)]
     [InlineData(499)]
     [InlineData(500)]
-    public void Prompt_AtOrBelowMax_IsValid(int length)
+    public void Prompt_AtOrBelowMaximumLength_PassesValidation(int length)
     {
         var dto = new ImageRequest
         {
@@ -75,7 +75,7 @@ public class ImageRequestTest
     [Theory]
     [InlineData(501)]
     [InlineData(550)]
-    public void Prompt_AboveMax_IsInvalid(int length)
+    public void Prompt_AboveMaximumLength_FailsValidation(int length)
     {
         var dto = new ImageRequest
         {
@@ -95,7 +95,7 @@ public class ImageRequestTest
     [InlineData(null)]
     [InlineData("")]
     [InlineData(" ")]
-    public void ImgID_Required_FailsValidation(string imgID)
+    public void ImgID_NullOrEmptyOrWhitespace_FailsRequiredValidation(string imgID)
     {
         var dto = new ImageRequest
         {
@@ -115,7 +115,7 @@ public class ImageRequestTest
     [InlineData(1)]
     [InlineData(99)]
     [InlineData(100)]
-    public void ImgID_AtOrBelowMax_IsValid(int length)
+    public void ImgID_AtOrBelowMaximumLength_PassesValidation(int length)
     {
         var dto = new ImageRequest
         {
@@ -134,7 +134,7 @@ public class ImageRequestTest
     [Theory]
     [InlineData(101)]
     [InlineData(150)]
-    public void ImgID_AboveMax_IsInvalid(int length)
+    public void ImgID_AboveMaximumLength_FailsValidation(int length)
     {
         var dto = new ImageRequest
         {
@@ -154,7 +154,7 @@ public class ImageRequestTest
     [InlineData(null)]
     [InlineData("")]
     [InlineData(" ")]
-    public void IdType_Required_FailsValidation(string idType)
+    public void IdType_NullOrEmptyOrWhitespace_FailsRequiredValidation(string idType)
     {
         var dto = new ImageRequest
         {
@@ -180,7 +180,7 @@ public class ImageRequestTest
     [InlineData("OrganizationID")]
     [InlineData("organizationid")]
     [InlineData("ORGANIZATIONID")]
-    public void IdType_AllowedTypes_PassesValidation(string idType)
+    public void IdType_AllowedValues_PassValidation(string idType)
     {
         var dto = new ImageRequest
         {
@@ -200,7 +200,7 @@ public class ImageRequestTest
     [InlineData("CitizenID123")]
     [InlineData("InvalidID")]
     [InlineData("CitizenIDCitizenID")]
-    public void IdType_AllowedTypes_FailsValidation(string idType)
+    public void IdType_DisallowedValues_FailValidation(string idType)
     {
         var dto = new ImageRequest
         {
@@ -223,7 +223,7 @@ public class ImageRequestTest
     [InlineData("FP")]
     [InlineData("fp")]
     [InlineData("Fp")]
-    public void OriginApp_AllowedTypes_PassesValidation(string origin)
+    public void OriginApp_AllowedValues_PassValidation(string origin)
     {
         var dto = new ImageRequest
         {
@@ -245,7 +245,7 @@ public class ImageRequestTest
     [InlineData("fpfp")]
     [InlineData("vta ")]
     [InlineData("fp test")]
-    public void OriginApp_RegularExpression_IsInvalid(string originApp)
+    public void OriginApp_InvalidFormat_FailsValidation(string originApp)
     {
         var dto = new ImageRequest
         {

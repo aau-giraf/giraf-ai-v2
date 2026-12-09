@@ -26,7 +26,7 @@ public class ImgQueueHostedServiceTest
     }
     
     [Fact]
-    public async Task ProcessesRestoredJobAndDeletesQueueEntry()
+    public async Task StartAsync_RestoredJobExists_ProcessesJobAndDeletesQueueEntry()
     {
         var dbFactory = new DbContextFactory();
         var queueEntry = CreateImgQueue();
@@ -81,7 +81,7 @@ public class ImgQueueHostedServiceTest
     }
 
     [Fact]
-    public async Task DeliverResultUntilAccepted_RetriesIfNotAccepted()
+    public async Task DeliverResultUntilAccepted_FirstAttemptRejected_RetriesAndSucceeds()
     {
         var dbFactory = new DbContextFactory();
         var queueEntry = CreateImgQueue();
@@ -143,7 +143,7 @@ public class ImgQueueHostedServiceTest
     }
     
     [Fact]
-    public async Task DeliverResultUntilAccepted_ContinuesRetryingIfNeverAccepted()
+    public async Task DeliverResultUntilAccepted_AllAttemptsRejected_ContinuesRetrying()
     {
         var dbFactory = new DbContextFactory();
         var queueEntry = CreateImgQueue();

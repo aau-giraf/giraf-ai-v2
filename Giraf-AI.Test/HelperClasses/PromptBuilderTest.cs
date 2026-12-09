@@ -9,7 +9,7 @@ public class PromptBuilderTest
     [Theory]
     [InlineData( true, "Master prompt. A Cat")]
     [InlineData(false, "A Cat. Master prompt")]
-    public void PromptBuilder_AllPlacements_ProducesExpectedOutput(bool placement, string expected)
+    public void PromptBuilder_ValidPromptPlacement_ReturnsExpectedText(bool placement, string expected)
     {
         // Arrange
         var path = TempFileHelper.CreateTempFile("Master prompt");
@@ -32,7 +32,7 @@ public class PromptBuilderTest
     [InlineData("")]
     [InlineData(" ")]
     [InlineData(null)]
-    public void PromptBuilder_InvalidMasterPrompt_ThrowsException(string masterPrompt)
+    public void PromptBuilder_InvalidMasterPrompt_ThrowsInvalidMasterPromptException(string masterPrompt)
     {
         // Arrange
         var path = TempFileHelper.CreateTempFile(masterPrompt);
@@ -53,7 +53,7 @@ public class PromptBuilderTest
     [InlineData("")]
     [InlineData(" ")]
     [InlineData(null)]
-    public void PromptBuilder_InvalidPrompt_ThrowsException(string prompt)
+    public void PromptBuilder_InvalidPrompt_ThrowsInvalidPromptException(string prompt)
     {
         // Arrange
         var path = TempFileHelper.CreateTempFile("masterPrompt");

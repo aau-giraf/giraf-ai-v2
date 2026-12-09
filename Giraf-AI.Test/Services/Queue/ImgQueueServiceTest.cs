@@ -23,7 +23,7 @@ public class ImgQueueServiceTest
     }
     
     [Fact]
-    public async Task QueueService_AddToQueueAndRemoveFromQueue_ReturnsSameObject()
+    public async Task RemoveFromQueue_JobWasQueued_ReturnsSameJob()
     {
         var service = new ImgQueueService();
         var imageJob = CreateImageJob();
@@ -40,7 +40,7 @@ public class ImgQueueServiceTest
         
     }*/
     [Fact]
-    public async Task QueueService_RemoveFromQueue_ReturnsItemsInOrder()
+    public async Task RemoveFromQueue_MultipleJobsQueued_ReturnsJobsInFifoOrder()
     {
         // Arrange
         var service = new ImgQueueService();
@@ -60,7 +60,7 @@ public class ImgQueueServiceTest
     }
     
     [Fact]
-    public async Task QueueService_AddToQueue_ThrowsWhenCancelled()
+    public async Task AddToQueue_CancellationRequested_ThrowsOperationCanceledException()
     {
         // Arrange
         var service = new ImgQueueService();
@@ -75,7 +75,7 @@ public class ImgQueueServiceTest
     }
 
     [Fact]
-    public async Task QueueService_RemoveFromQueue_ThrowsWhenCancelled()
+    public async Task RemoveFromQueue_CancellationRequested_ThrowsOperationCanceledException()
     {
         // Arrange
         var service = new ImgQueueService();
