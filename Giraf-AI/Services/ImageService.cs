@@ -1,6 +1,5 @@
 // Coordinates image requests, persistence, and the asynchronous image queue.
 using Giraf_AI.DTOs;
-using Giraf_AI.Models;
 using Giraf_AI.Services.AI;
 
 namespace Giraf_AI.Services;
@@ -54,7 +53,7 @@ public class ImageService : IImageService
             throw new ContentFilterViolationException();
         }
         
-        // Close the TCP connection to FP / VTA and signal that the content check has passed and they can expect a response
+        // Close the TCP connection to FP / VTA and signal that the content check has passed, and they can expect a response
         onContentCheckPassed();
         
         // Determine the correct title master prompt based on the origin app

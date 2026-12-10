@@ -65,7 +65,7 @@ public class TtsService
     // <summary>
     // Converts raw PCM audio data to a WAV file format
     // </summary>
-    private static byte[] CreateWaveFile(byte[] pcmAudio) // Pure woodoo magic, don't touch it.
+    private static byte[] CreateWaveFile(byte[] pcmAudio)
     {
         const short channels = 1;
         const int sampleRate = 24_000;
