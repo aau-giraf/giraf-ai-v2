@@ -35,7 +35,7 @@ public class PromptBuilderTest
     public void PromptBuilder_InvalidMasterPrompt_ThrowsInvalidMasterPromptException(string masterPrompt)
     {
         // Arrange
-        var path = TempFileHelper.CreateTempFile(masterPrompt);
+        var path = TempFileHelper.CreateTempFile(masterPrompt!);
 
         try
         {
@@ -62,7 +62,7 @@ public class PromptBuilderTest
         {
             // Act & Assert
             Assert.Throws<InvalidPromptException>(
-                () => new PromptBuilder(prompt, true, path));
+                () => new PromptBuilder(prompt!, true, path));
         }
         finally
         {
