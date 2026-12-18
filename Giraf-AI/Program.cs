@@ -11,10 +11,13 @@ using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Configuration.AddJsonFile(
-    Path.Combine("DataBase", "appsettings.json"),
-    optional: true,
-    reloadOnChange: true);
+if (!builder.Environment.IsEnvironment("Testing"))
+{
+    builder.Configuration.AddJsonFile(
+        Path.Combine("DataBase", "appsettings.json"),
+        optional: true,
+        reloadOnChange: true);
+}
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
                        ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
@@ -59,3 +62,7 @@ app.MapOpenApi();
 app.UseHttpsRedirection();
 app.MapControllers();
 app.Run();
+
+public partial class Program
+{
+};
